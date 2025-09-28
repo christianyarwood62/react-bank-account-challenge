@@ -39,7 +39,7 @@ function reducer(state, action) {
       return { ...state, balance: state.balance - action.payload };
 
     case "requestLoan":
-      if (state.loan > 0) return { ...state };
+      if (state.loan > 0) return state;
 
       return {
         ...state,
@@ -48,19 +48,16 @@ function reducer(state, action) {
       };
 
     case "payLoan":
-      if (state.loan === 0) return { ...state };
-
       return {
         ...state,
         loan: 0,
-        balance: state.balance - action.payload,
+        balance: state.balance - state.loan,
       };
 
     case "closeAccount":
-      if (state.balance === 0 && state.loan === 0)
-        return { ...state, isActive: false };
+      if (state.balance === 0 && state.loan === 0) return initialState;
 
-      return { ...state };
+      return state;
 
     default:
       throw new Error("unknown");
@@ -113,7 +110,7 @@ export default function App() {
       </p>
       <p>
         <button
-          onClick={() => dispatch({ type: "payLoan", payload: 5000 })}
+          onClick={() => dispatch({ type: "payLoan" })}
           disabled={!isActive}
         >
           Pay loan
