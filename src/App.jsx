@@ -26,9 +26,14 @@ const initialState = {
 };
 
 function reducer(state, action) {
+  // if (!state.isActive) return state;
+
   switch (action.type) {
     case "openAccount":
       return { ...state, balance: 500, isActive: true };
+
+    case "deposit":
+      return { ...state, balance: state.balance + 150 };
   }
 }
 
@@ -53,7 +58,10 @@ export default function App() {
         </button>
       </p>
       <p>
-        <button onClick={() => {}} disabled={!isActive}>
+        <button
+          onClick={() => dispatch({ type: "deposit" })}
+          disabled={!isActive}
+        >
           Deposit 150
         </button>
       </p>
