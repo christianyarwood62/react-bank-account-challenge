@@ -34,6 +34,9 @@ function reducer(state, action) {
 
     case "deposit":
       return { ...state, balance: state.balance + 150 };
+
+    case "withdraw":
+      return { ...state, balance: state.balance - 50 };
   }
 }
 
@@ -66,7 +69,10 @@ export default function App() {
         </button>
       </p>
       <p>
-        <button onClick={() => {}} disabled={!isActive}>
+        <button
+          onClick={() => dispatch({ type: "withdraw" })}
+          disabled={!isActive}
+        >
           Withdraw 50
         </button>
       </p>
