@@ -37,6 +37,11 @@ function reducer(state, action) {
 
     case "withdraw":
       return { ...state, balance: state.balance - 50 };
+
+    case "requestLoan":
+      if (state.loan === 5000) return { ...state };
+
+      return { ...state, loan: 5000, balance: state.balance + 5000 };
   }
 }
 
@@ -50,7 +55,7 @@ export default function App() {
     <div className="App">
       <h1>useReducer Bank Account</h1>
       <p>Balance: {balance}</p>
-      <p>Loan: X</p>
+      <p>Loan: {loan}</p>
 
       <p>
         <button
@@ -77,7 +82,10 @@ export default function App() {
         </button>
       </p>
       <p>
-        <button onClick={() => {}} disabled={!isActive}>
+        <button
+          onClick={() => dispatch({ type: "requestLoan" })}
+          disabled={!isActive}
+        >
           Request a loan of 5000
         </button>
       </p>
