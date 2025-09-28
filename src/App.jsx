@@ -33,20 +33,28 @@ function reducer(state, action) {
       return { ...state, balance: 500, isActive: true };
 
     case "deposit":
-      return { ...state, balance: state.balance + 150 };
+      return { ...state, balance: state.balance + action.payload };
 
     case "withdraw":
-      return { ...state, balance: state.balance - 50 };
+      return { ...state, balance: state.balance - action.payload };
 
     case "requestLoan":
       if (state.loan === 5000) return { ...state };
 
-      return { ...state, loan: 5000, balance: state.balance + 5000 };
+      return {
+        ...state,
+        loan: action.payload,
+        balance: state.balance + action.payload,
+      };
 
     case "payLoan":
       if (state.loan === 0) return { ...state };
 
-      return { ...state, loan: 0, balance: state.balance - 5000 };
+      return {
+        ...state,
+        loan: 0,
+        balance: state.balance - action.payload,
+      };
 
     case "closeAccount":
       if (state.balance === 0 && state.loan === 0)
@@ -81,7 +89,7 @@ export default function App() {
       </p>
       <p>
         <button
-          onClick={() => dispatch({ type: "deposit" })}
+          onClick={() => dispatch({ type: "deposit", payload: 150 })}
           disabled={!isActive}
         >
           Deposit 150
@@ -89,7 +97,7 @@ export default function App() {
       </p>
       <p>
         <button
-          onClick={() => dispatch({ type: "withdraw" })}
+          onClick={() => dispatch({ type: "withdraw", payload: 50 })}
           disabled={!isActive}
         >
           Withdraw 50
@@ -97,7 +105,7 @@ export default function App() {
       </p>
       <p>
         <button
-          onClick={() => dispatch({ type: "requestLoan" })}
+          onClick={() => dispatch({ type: "requestLoan", payload: 5000 })}
           disabled={!isActive}
         >
           Request a loan of 5000
@@ -105,7 +113,7 @@ export default function App() {
       </p>
       <p>
         <button
-          onClick={() => dispatch({ type: "payLoan" })}
+          onClick={() => dispatch({ type: "payLoan", payload: 5000 })}
           disabled={!isActive}
         >
           Pay loan
