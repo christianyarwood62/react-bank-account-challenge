@@ -53,6 +53,9 @@ function reducer(state, action) {
         return { ...state, isActive: false };
 
       return { ...state };
+
+    default:
+      throw new Error("unknown");
   }
 }
 
