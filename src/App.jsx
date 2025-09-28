@@ -42,6 +42,11 @@ function reducer(state, action) {
       if (state.loan === 5000) return { ...state };
 
       return { ...state, loan: 5000, balance: state.balance + 5000 };
+
+    case "payLoan":
+      if (state.loan === 0) return { ...state };
+
+      return { ...state, loan: 0, balance: state.balance - 5000 };
   }
 }
 
@@ -90,7 +95,10 @@ export default function App() {
         </button>
       </p>
       <p>
-        <button onClick={() => {}} disabled={!isActive}>
+        <button
+          onClick={() => dispatch({ type: "payLoan" })}
+          disabled={!isActive}
+        >
           Pay loan
         </button>
       </p>
