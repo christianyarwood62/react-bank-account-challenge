@@ -47,6 +47,12 @@ function reducer(state, action) {
       if (state.loan === 0) return { ...state };
 
       return { ...state, loan: 0, balance: state.balance - 5000 };
+
+    case "closeAccount":
+      if (state.balance === 0 && state.loan === 0)
+        return { ...state, isActive: false };
+
+      return { ...state };
   }
 }
 
@@ -103,7 +109,10 @@ export default function App() {
         </button>
       </p>
       <p>
-        <button onClick={() => {}} disabled={!isActive}>
+        <button
+          onClick={() => dispatch({ type: "closeAccount" })}
+          disabled={!isActive}
+        >
           Close account
         </button>
       </p>
