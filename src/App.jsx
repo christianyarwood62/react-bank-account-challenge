@@ -39,7 +39,7 @@ function reducer(state, action) {
       return { ...state, balance: state.balance - action.payload };
 
     case "requestLoan":
-      if (state.loan === 5000) return { ...state };
+      if (state.loan > 0) return { ...state };
 
       return {
         ...state,
